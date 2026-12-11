@@ -1,0 +1,15 @@
+# Free Supabase projects pause after 7 days without activity. This pings the database every 3 days.
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call pe_list_classes (read-only, public)
+        run: |
+          curl -sf -X POST 'https://kdtiofzujbeiwxkvyncu.supabase.co/rest/v1/rpc/pe_list_classes' \
+            -H 'apikey: sb_publishable_MwPkTklgH8tA2lNiHVdQMA_cl1RIyxN' \
+            -H 'Content-Type: application/json' -d '{}' | head -c 200
